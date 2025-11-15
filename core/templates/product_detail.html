@@ -1,0 +1,13 @@
+{% load static %}
+<!doctype html>
+<html>
+<head> ...same head... </head>
+<body>
+  <header> ... </header>
+  <main class="container">
+    <h1>Product Detail — #{{ product_id }}</h1>
+    <p>This is a static detail page for product {{ product_id }}.</p>
+  </main>
+  <script src="{% static 'core/js/main.js' %}"></script>
+</body>
+</html>

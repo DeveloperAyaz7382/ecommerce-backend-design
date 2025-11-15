@@ -1,0 +1,23 @@
+{% load static %}
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+  <title>Service Platform — Home</title>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="{% url 'home' %}">ServicePlatform</a>
+    <nav class="nav">
+      <a href="{% url 'products' %}">Products</a>
+    </nav>
+  </header>
+  <main class="container">
+    <h1>Welcome to Service Platform</h1>
+    <p>Static home page for Week 1.</p>
+  </main>
+  <script src="{% static 'core/js/main.js' %}"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+/* core/static/core/css/style.css */
+*{box-sizing:border-box}
+body{font-family:system-ui,Segoe UI,Roboto,Arial;margin:0;color:#111}
+.site-header{display:flex;justify-content:space-between;align-items:center;padding:12px 20px;background:#0f172a;color:#fff}
+.brand{font-weight:700;text-decoration:none;color:inherit}
+.container{max-width:1100px;margin:20px auto;padding:0 16px}
+.product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{border:1px solid #e5e7eb;padding:12px;border-radius:8px}
+@media (max-width:900px){.product-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.product-grid{grid-template-columns:1fr}}

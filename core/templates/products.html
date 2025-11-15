@@ -1,0 +1,26 @@
+{% load static %}
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
+  <title>Products</title>
+</head>
+<body>
+  <header> ...same header... </header>
+  <main class="container">
+    <h1>Products</h1>
+    <div class="product-grid">
+      <!-- copy/paste product card markup for static demos -->
+      <div class="card">
+        <img src="{% static 'core/images/sample.jpg' %}" alt="Sample">
+        <h3>Product 1</h3>
+        <p>Short description</p>
+        <a href="{% url 'product_detail' id=1 %}">View</a>
+      </div>
+    </div>
+  </main>
+  <script src="{% static 'core/js/main.js' %}"></script>
+</body>
+</html>
