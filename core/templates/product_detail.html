@@ -1,13 +1,226 @@
-{% load static %}
-<!doctype html>
-<html>
-<head> ...same head... </head>
-<body>
-  <header> ... </header>
-  <main class="container">
-    <h1>Product Detail — #{{ product_id }}</h1>
-    <p>This is a static detail page for product {{ product_id }}.</p>
-  </main>
-  <script src="{% static 'core/js/main.js' %}"></script>
-</body>
-</html>
+{% extends 'base.html' %}
+{% block title %}{{ product.name }} | Ecommerce{% endblock %}
+
+{% block content %}
+
+<style>
+    .thumb-img.active {
+        border: 2px solid #0d6efd;
+    }
+    .thumb-img {
+        cursor: pointer;
+        height: 60px;
+        width: 60px;
+        object-fit: cover;
+    }
+    .main-img {
+        width: 100%;
+        border-radius: 8px;
+        object-fit: cover;
+    }
+    .sidebar-item:hover {
+        background:#f8f9fa;
+        border-radius: 6px;
+        cursor:pointer;
+    }
+</style>
+
+<div class="container py-4">
+
+    <!-- Breadcrumb -->
+    <nav class="mb-3">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{% url 'shop:home' %}">Home</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'shop:products' %}">Products</a></li>
+            <li class="breadcrumb-item active">{{ product.name }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+
+        <!-- LEFT IMAGE GALLERY -->
+        <div class="col-lg-5">
+            <img src="{{ product.image.url }}" class="main-img mb-3" alt="{{ product.name }}">
+
+            <div class="d-flex gap-2 flex-wrap">
+                <img src="{{ product.image.url }}" class="img-thumbnail thumb-img active">
+
+                {% for img in product.additional_images.all %}
+                    <img src="{{ img.image.url }}" class="img-thumbnail thumb-img">
+                {% endfor %}
+            </div>
+        </div>
+
+        <!-- CENTER DETAILS -->
+        <div class="col-lg-5">
+
+            <h4 class="fw-bold">{{ product.name }}</h4>
+
+            <div class="text-success fw-semibold mb-2">✔ In stock</div>
+
+            <div class="d-flex align-items-center gap-3 mb-3">
+                <span class="text-warning fs-5">★★★★★</span>
+                <span>{{ product.rating }}</span>
+                <span>· {{ product.reviews.count }} reviews</span>
+                <span>· {{ product.sold_count }} sold</span>
+            </div>
+
+            <!-- Pricing boxes -->
+            <div class="p-3 rounded border mb-4">
+                <div class="row text-center">
+                    <div class="col">
+                        <h5 class="text-danger">${{ product.price }}</h5>
+                        <small>50–100 pcs</small>
+                    </div>
+                    <div class="col">
+                        <h5>${{ product.price|floatformat:0|add:"-8" }}</h5>
+                        <small>100–700 pcs</small>
+                    </div>
+                    <div class="col">
+                        <h5>${{ product.price|floatformat:0|add:"-20" }}</h5>
+                        <small>700+ pcs</small>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Specification Table -->
+             <table class="table table-borderless small mb-4">
+                <tr><td class="fw-bold">Price:</td><td>Negotiable</td></tr>
+                <tr><td class="fw-bold">Type:</td><td>Luxury Handbag</td></tr>
+                <tr><td class="fw-bold">Material:</td><td>Genuine Leather</td></tr>
+                <tr><td class="fw-bold">Design:</td><td>Modern Elegant</td></tr>
+                <tr><td class="fw-bold">Customization:</td><td>Logo + Packaging</td></tr>
+                <tr><td class="fw-bold">Warranty:</td><td>2 Years</td></tr>
+            </table>
+
+     
+
+<!-- Save for later -->
+<form action="{% url 'shop:save_for_later' product.id %}" method="post" class="d-inline">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-outline-primary me-2">Save for later</button>
+</form>
+
+<!-- Add to cart -->
+<form action="{% url 'shop:move_to_cart' product.id %}" method="post" class="d-inline">
+    {% csrf_token %}
+    <button type="submit" class="btn btn-primary">Add to cart</button>
+</form>
+
+
+
+        </div>
+
+        <!-- RIGHT SUPPLIER SIDEBAR -->
+        <div class="col-lg-2">
+            <div class="border p-3 rounded">
+
+                <div class="d-flex align-items-center gap-3 mb-3">
+                    <div class="rounded-circle bg-secondary text-white d-flex align-items-center justify-content-center"
+                        style="width:45px;height:45px;">
+                        {{ product.supplier.name|first }}
+                    </div>
+                    <div>
+                        <strong>Supplier</strong><br>
+                        {{ product.supplier.name }}
+                    </div>
+                </div>
+
+                <div class="small mb-3">
+                    <div>🇩🇪 {{ product.supplier.location }}</div>
+                    <div>✔ Verified Seller</div>
+                    <div>🌎 Worldwide shipping</div>
+                </div>
+
+                <a href="#" class="btn btn-primary w-100 mb-2">Send inquiry</a>
+                <a href="#" class="btn btn-outline-secondary w-100">Seller profile</a>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- TAB SECTION -->
+<div class="container py-4">
+    <div class="row g-4">
+        <div class="col-lg-9">
+
+            <ul class="nav nav-tabs mb-3">
+                <li class="nav-item"><a class="nav-link active" data-bs-toggle="tab" href="#desc">Description</a></li>
+                <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#reviews">Reviews</a></li>
+                <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#shipping">Shipping</a></li>
+                <li class="nav-item"><a class="nav-link" data-bs-toggle="tab" href="#about">About seller</a></li>
+            </ul>
+
+            <div class="tab-content border p-3 rounded">
+                <div class="tab-pane fade show active" id="desc">{{ product.description|safe }}</div>
+                <div class="tab-pane fade" id="reviews">No reviews yet.</div>
+                <div class="tab-pane fade" id="shipping">Shipping details here.</div>
+                <div class="tab-pane fade" id="about">Seller details here.</div>
+            </div>
+
+        </div>
+
+        <!-- YOU MAY LIKE -->
+        <div class="col-lg-3">
+            <h6 class="fw-bold mb-3">You may like</h6>
+
+            {% for p in related_products %}
+            <div class="d-flex gap-2 mb-3 sidebar-item p-1">
+                <img src="{{ p.image.url }}" style="height:50px;" class="img-thumbnail">
+                <div>
+                    <div class="small">{{ p.name }}</div>
+                    <small class="text-muted">${{ p.price }}</small>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+
+<!-- RELATED PRODUCTS -->
+<div class="container py-4">
+    <h5 class="fw-bold mb-3">Related products</h5>
+
+    <div class="row g-3">
+
+        {% for rp in related_products %}
+        <div class="col-6 col-md-4 col-lg-2">
+            <div class="card border-0">
+                <img src="{{ rp.image.url }}" class="card-img-top">
+                <div class="card-body p-2">
+                    <p class="small mb-1">{{ rp.name }}</p>
+                    <p class="text-muted small">${{ rp.price }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <!-- Bottom Sale Banner -->
+    <div class="bg-primary text-white p-4 mt-4 rounded d-flex justify-content-between align-items-center">
+        <div>
+            <h5>Super discount on more than 100 USD</h5>
+            <small>Have you ever finally just write dummy info</small>
+        </div>
+        <a href="#" class="btn btn-warning">Shop now</a>
+    </div>
+</div>
+
+<!-- Image Switcher -->
+<script>
+    const mainImg = document.querySelector('.main-img');
+    const thumbs = document.querySelectorAll('.thumb-img');
+
+    thumbs.forEach(t => {
+        t.onclick = () => {
+            mainImg.src = t.src;
+            thumbs.forEach(x => x.classList.remove('active'));
+            t.classList.add('active');
+        };
+    });
+</script>
+
+{% endblock %}

@@ -1,26 +1,233 @@
+{% extends 'base.html' %}
 {% load static %}
-<!doctype html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
-  <title>Products</title>
-</head>
-<body>
-  <header> ...same header... </header>
-  <main class="container">
-    <h1>Products</h1>
-    <div class="product-grid">
-      <!-- copy/paste product card markup for static demos -->
-      <div class="card">
-        <img src="{% static 'core/images/sample.jpg' %}" alt="Sample">
-        <h3>Product 1</h3>
-        <p>Short description</p>
-        <a href="{% url 'product_detail' id=1 %}">View</a>
-      </div>
+
+{% block title %}Home | Ecommerce{% endblock %}
+
+{% block content %}
+<!-- Main Container -->
+<div class="container py-5">
+
+    <div class="row g-0 bg-white shadow-sm rounded overflow-hidden">
+
+        <!-- LEFT: Timer -->
+        <div class="col-lg-4 p-4">
+            <h5 class="fw-bold">Deals and offers</h5>
+            <p class="text-muted mb-3">Hygiene equipments</p>
+
+            <div class="d-flex gap-2">
+                <div class="timer-box text-center">
+                    04 <br><span class="label">Days</span>
+                </div>
+                <div class="timer-box text-center">
+                    13 <br><span class="label">Hour</span>
+                </div>
+                <div class="timer-box text-center">
+                    34 <br><span class="label">Min</span>
+                </div>
+                <div class="timer-box text-center">
+                    56 <br><span class="label">Sec</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: EXACT 5 PRODUCTS IN ONE ROW -->
+        <div class="col-lg-8 border-start">
+            <div class="row g-0">
+
+                {% for product in products %}
+                <div class="col-2_4 p-4 text-center border-end product-box">
+                    <img src="{{ product.image.url }}" class="deal-img mb-2" alt="{{ product.name }}">
+                    <p class="fw-semibold small mb-1">{{ product.name }}</p>
+
+                    {% if product.discount > 0 %}
+                        <span class="discount-badge">-{{ product.discount }}%</span>
+                    {% endif %}
+                </div>
+                {% endfor %}
+
+            </div>
+        </div>
+
     </div>
-  </main>
-  <script src="{% static 'core/js/main.js' %}"></script>
-</body>
-</html>
+
+</div>
+
+
+<!-- Home & Outdoor Section -->
+<div class="container py-5">
+
+    <div class="row g-0 shadow-sm">
+
+        <!-- LEFT BANNER -->
+        <div class="col-lg-4">
+            <div class="position-relative rounded-start overflow-hidden" 
+                 style="height: 100%; background:#f8f9fa;">
+
+                <!-- Background Image -->
+                <img src="{% static 'core/Image/latestbrand/new.webp' %}"
+                     class="w-100 h-100 position-absolute top-0 start-0"
+                     style="object-fit: cover; opacity: 0.85;">
+
+                <!-- Heading + Button -->
+                <div class="position-absolute top-0 start-0 p-4" style="z-index: 5;">
+                    <h4 class="fw-bold">Home and<br>outdoor</h4>
+
+                    <a href="#" class="btn btn-light mt-3 fw-semibold shadow-sm">
+                        Source now
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT GRID ITEMS -->
+ <div class="col-lg-8 bg-white rounded-end">
+    <div class="products-grid">
+
+        {% for product in products|slice:":8" %}
+        <div class="product-cell">
+            <p class="title">{{ product.name }}</p>
+            <small class="price">From USD {{ product.price }}</small>
+            <img src="{{ product.image.url }}" class="product-image">
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+    </div>
+</div>
+
+<!-- Home & Outdoor Section -->
+<div class="container py-5">
+
+    <div class="row g-0 shadow-sm">
+
+        <!-- LEFT BANNER -->
+        <div class="col-lg-4">
+            <div class="position-relative rounded-start overflow-hidden" 
+                 style="height: 100%; background:#f8f9fa;">
+
+                <!-- Background Image -->
+                <img src="{% static 'core/Image/latestbrand/new.webp' %}"
+                     class="w-100 h-100 position-absolute top-0 start-0"
+                     style="object-fit: cover; opacity: 0.85;">
+
+                <!-- Heading + Button -->
+                <div class="position-absolute top-0 start-0 p-4" style="z-index: 5;">
+                    <h4 class="fw-bold">Home and<br>outdoor</h4>
+
+                    <a href="#" class="btn btn-light mt-3 fw-semibold shadow-sm">
+                        Source now
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT GRID ITEMS -->
+ <div class="col-lg-8 bg-white rounded-end">
+    <div class="products-grid">
+
+        {% for product in products|slice:":8" %}
+        <div class="product-cell">
+            <p class="title">{{ product.name }}</p>
+            <small class="price">From USD {{ product.price }}</small>
+            <img src="{{ product.image.url }}" class="product-image">
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+
+    </div>
+</div>
+
+
+
+<!-- BLUE BACKGROUND SECTION -->
+<div class="container blue-banner mt-5">
+
+    <div class="row g-4 align-items-center">
+
+        <!-- LEFT TEXT -->
+        <div class="col-lg-6 text-white">
+            <h2 class="fw-bold">
+                {{ banner.title }}
+            </h2>
+
+            <p class="mt-3">
+                {{ banner.subtitle }}
+            </p>
+        </div>
+
+        <!-- RIGHT FORM -->
+        <div class="col-lg-6">
+            <div class="inquiry-box">
+                <h5 class="fw-bold mb-3">Send quote to suppliers</h5>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <input type="text" name="item" class="form-control mb-3"
+                        placeholder="What item you need?" required>
+
+                    <textarea name="details" class="form-control mb-3" rows="3"
+                        placeholder="Type more details"></textarea>
+
+                    <div class="row g-2">
+                        <div class="col-6">
+                            <input type="number" name="quantity" class="form-control"
+                                placeholder="Quantity">
+                        </div>
+                        <div class="col-6">
+                            <select name="unit" class="form-select">
+                                <option>Pcs</option>
+                                <option>Kg</option>
+                                <option>Box</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary w-100 mt-3">Send inquiry</button>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- RECOMMENDED ITEMS SECTION -->
+<div class="container py-4">
+    
+   <div class="container py-4">
+    <h3 class="fw-bold mb-4">Recommended items</h3>
+
+    <div class="five-grid">
+
+        {% for product in products %}
+        <div class="recommended-card p-3">
+
+            <div class="text-center">
+                <img src="{{ product.image.url }}" alt="{{ product.name }}" class="recommended-img">
+            </div>
+
+            {% if product.discount %}
+                <p class="mt-3 mb-1 fw-semibold">
+                    ${{ product.price|floatformat:2 }}
+                    <span class="text-muted small ms-1">
+                        <s>{{ product.get_original_price|floatformat:2 }}</s>
+                    </span>
+                </p>
+            {% else %}
+                <p class="mt-3 mb-1 fw-semibold">${{ product.price }}</p>
+            {% endif %}
+
+            <p class="text-muted small">{{ product.name }}</p>
+
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+{% endblock %}

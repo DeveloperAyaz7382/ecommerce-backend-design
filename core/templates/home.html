@@ -1,23 +1,350 @@
+{% extends 'base.html' %}
 {% load static %}
-<!doctype html>
-<html>
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <link rel="stylesheet" href="{% static 'core/css/style.css' %}">
-  <title>Service Platform — Home</title>
-</head>
-<body>
-  <header class="site-header">
-    <a class="brand" href="{% url 'home' %}">ServicePlatform</a>
-    <nav class="nav">
-      <a href="{% url 'products' %}">Products</a>
-    </nav>
-  </header>
-  <main class="container">
-    <h1>Welcome to Service Platform</h1>
-    <p>Static home page for Week 1.</p>
-  </main>
-  <script src="{% static 'core/js/main.js' %}"></script>
-</body>
-</html>
+
+
+{% block title %}Home | Ecommerce{% endblock %}
+<!-- Custom CSS -->
+  
+ 
+{% block content %}
+
+
+
+
+
+
+<!-- ================= MENU ROW ================= -->
+
+<div class="container py-4">
+    <div class="row g-4 align-items-stretch">
+
+        <!-- LEFT CATEGORY LIST -->
+        <div class="col-12 col-md-3">
+            <div class="bg-white p-3 rounded shadow-sm">
+                <a class="d-block py-2 px-2 rounded mb-1 bg-light fw-semibold">Automobiles</a>
+                <a class="d-block py-2 px-2 rounded mb-1 text-secondary">Clothes and wear</a>
+                <a class="d-block py-2 px-2 rounded mb-1 text-secondary">Home interiors</a>
+                <a class="d-block py-2 px-2 rounded mb-1 text-secondary">Computer and tech</a>
+                <a class="d-block py-2 px-2 rounded mb-1 text-secondary">Tools, equipments</a>
+                <a class="d-block py-2 px-2 rounded mb-1 text-secondary">Sports and outdoor</a>
+                <a class="d-block py-2 px-2 rounded mb-1 text-secondary">Animal and pets</a>
+                <a class="d-block py-2 px-2 rounded mb-1 text-secondary">Machinery tools</a>
+                <a class="d-block py-2 px-2 rounded mb-1 text-secondary">More category</a>
+            </div>
+        </div>
+
+        <!-- CENTER BANNER -->
+        <div class="col-12 col-md-6">
+            <div class="position-relative rounded overflow-hidden shadow-sm">
+                <img src="{% static 'core/Image/latestbrand/new.webp' %}" 
+                     class="w-100 img-fluid" alt="Banner">
+
+                <div class="position-absolute top-50 start-0 translate-middle-y text-white ps-4">
+                    <h6 class="fw-light">Latest trending</h6>
+                    <h2 class="fw-bold">Electronic items</h2>
+                    <button class="btn btn-light btn-sm mt-2">Learn more</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE BOXES -->
+        <div class="col-12 col-md-3 d-flex flex-column gap-3">
+
+            <!-- User Box -->
+            <div class="bg-white shadow-sm text-center p-3 rounded">
+                <img src="{% static 'core/Image/assest/user.jpg' %}" 
+                     class="rounded-circle mb-2" width="60" height="60" alt="User">
+
+                <p class="fw-semibold mb-2">
+                    Hi, user <br> let’s get started
+                </p>
+
+                <button class="btn btn-primary w-100 mb-2">Join now</button>
+                <button class="btn btn-outline-secondary w-100">Log in</button>
+            </div>
+
+            <!-- Orange Box -->
+            <div class="p-4 rounded shadow-sm text-white" style="background:#f39a2b;">
+                <h6 class="m-0">Get US $10 off<br>with a new supplier</h6>
+            </div>
+
+            <!-- Blue Box -->
+            <div class="p-4 rounded shadow-sm text-white" style="background:#60b5b7;">
+                <h6 class="m-0">Send quotes with<br>supplier preferences</h6>
+            </div>
+
+        </div>
+
+    </div>
+</div>
+
+
+<!-- Main Container -->
+<div class="container py-5">
+
+    <div class="row bg-white shadow-sm rounded overflow-hidden">
+
+        <!-- LEFT: Timer -->
+        <div class="col-lg-4 p-4">
+            <h5 class="fw-bold">Deals and offers</h5>
+             <p class="text-muted mb-3">Hygiene equipments</p>
+
+            <div id="timer" class="d-flex gap-2">
+                <div class="text-center">
+                    <span id="days" class="fw-bold fs-5 d-block">00</span>
+                    <span class="text-muted small">Days</span>
+                </div>
+
+                <div class="text-center">
+                    <span id="hours" class="fw-bold fs-5 d-block">00</span>
+                    <span class="text-muted small">Hour</span>
+                </div>
+
+                <div class="text-center">
+                    <span id="minutes" class="fw-bold fs-5 d-block">00</span>
+                    <span class="text-muted small">Min</span>
+                </div>
+
+                <div class="text-center">
+                    <span id="seconds" class="fw-bold fs-5 d-block">00</span>
+                    <span class="text-muted small">Sec</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: EXACT 5 PRODUCTS -->
+        <div class="col-lg-8 border-start">
+            <div class="d-flex flex-wrap">
+
+               {% for product in latest_5_products %}
+        <div class="p-4 text-center border-end" style="width:20%;">
+            <img src="{{ product.image.url }}" class="img-fluid mb-2" style="height:110px; object-fit:contain;" alt="{{ product.name }}">
+        <p class="fw-semibold small mb-1">{{ product.name }}</p>
+        {% if product.discount > 0 %}
+        <span class="badge bg-danger">-{{ product.discount }}%</span>
+       {% endif %}
+</div>
+     {% endfor %}
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="container py-5">
+    <!-- TECH PRODUCTS -->
+    <h4 class="fw-bold mb-3">Tech Products</h4>
+    <div class="row g-0 shadow-sm mb-5">
+        <div class="col-lg-4">
+            <!-- Tech banner -->
+            <div class="position-relative rounded-start overflow-hidden" style="height: 100%; background:#f8f9fa;">
+                <img src="{% static 'core/Image/latestbrand/new.webp' %}" class="w-100 h-100 position-absolute top-0 start-0" style="object-fit: cover; opacity: 0.85;">
+                <div class="position-absolute top-0 start-0 p-4" style="z-index: 5;">
+                    <h4 class="fw-bold">Tech</h4>
+                    <a href="#" class="btn btn-light mt-3 fw-semibold shadow-sm">Shop now</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-8 bg-white rounded-end p-3">
+        <div class="row row-cols-2 row-cols-md-4 g-0">
+    {% for product in tech_products %}
+    <div class="col border-end border-bottom p-3 text-center">
+        <a href="{% url 'shop:product_detail' product.slug %}">
+            <img src="{{ product.image.url }}" class="img-fluid mb-2" style="height:90px; object-fit:contain;" alt="{{ product.name }}">
+        </a>
+        <p class="fw-semibold small mb-1">{{ product.name }}</p>
+        <p class="text-muted small mb-2">From USD {{ product.price }}</p>
+    </div>
+    {% endfor %}
+</div>
+</div>
+
+</div>
+    <!-- INTERIOR PRODUCTS -->
+    <h4 class="fw-bold mb-3">Interior Products</h4>
+    <div class="row g-0 shadow-sm mb-5">
+        <div class="col-lg-4">
+            <!-- Interior banner -->
+            <div class="position-relative rounded-start overflow-hidden" style="height: 100%; background:#f8f9fa;">
+                <img src="{% static 'core/Image/latestbrand/new.webp' %}" class="w-100 h-100 position-absolute top-0 start-0" style="object-fit: cover; opacity: 0.85;">
+                <div class="position-absolute top-0 start-0 p-4" style="z-index: 5;">
+                    <h4 class="fw-bold">Interior</h4>
+                    <a href="#" class="btn btn-light mt-3 fw-semibold shadow-sm">Shop now</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-lg-8 bg-white rounded-end p-3">
+            <div class="row row-cols-2 row-cols-md-4 g-0">
+                {% for product in interior_products %}
+                <div class="col border-end border-bottom p-3 text-center">
+                     <a href="{% url 'shop:product_detail' product.slug %}">
+            <img src="{{ product.image.url }}" class="img-fluid mb-2" style="height:90px; object-fit:contain;" alt="{{ product.name }}">
+        </a>
+                    <p class="fw-semibold small mb-1">{{ product.name }}</p>
+                    <p class="text-muted small mb-2">From USD {{ product.price }}</p>
+
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- BLUE BACKGROUND SECTION -->
+<div class="container py-5 mt-5 bg-primary text-white rounded-4" style="background: linear-gradient(90deg, #2d8cf0, #67d3f5);">
+    <div class="row align-items-center g-4">
+
+        <!-- LEFT TEXT -->
+        <div class="col-lg-6">
+            <h2 class="fw-bold">{{ banner.title }}</h2>
+            <p class="mt-3">{{ banner.subtitle }}</p>
+        </div>
+
+        <!-- RIGHT FORM -->
+        <div class="col-lg-6">
+            <div class="bg-white p-4 rounded-3 shadow-sm text-dark">
+
+                <h5 class="fw-bold mb-3">Send quote to suppliers</h5>
+
+                <form method="POST">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <input type="text" name="item" class="form-control" placeholder="What item you need?" required>
+                    </div>
+
+                    <div class="mb-3">
+                        <textarea name="details" class="form-control" rows="3" placeholder="Type more details"></textarea>
+                    </div>
+
+                    <div class="row g-2 mb-3">
+                        <div class="col-6">
+                            <input type="number" name="quantity" class="form-control" placeholder="Quantity">
+                        </div>
+                        <div class="col-6">
+                            <select name="unit" class="form-select">
+                                <option>Pcs</option>
+                                <option>Kg</option>
+                                <option>Box</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">Send inquiry</button>
+                </form>
+
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- RECOMMENDED ITEMS SECTION -->
+<div class="container py-4">
+    <h3 class="fw-bold mb-4">Recommended items</h3>
+
+    <div class="row row-cols-2 row-cols-md-3 row-cols-lg-5 g-3">
+
+        {% for product in cloth_products %}
+        <div class="col">
+            <div class="card h-100 text-center border-0 shadow-sm">
+
+                    <a href="{% url 'shop:product_detail' product.slug %}">
+            <img src="{{ product.image.url }}" class="img-fluid mb-2" style="height:90px; object-fit:contain;" alt="{{ product.name }}">
+        </a>
+
+                <div class="card-body p-2">
+                    {% if product.discount %}
+                        <p class="fw-semibold mb-1">
+                            ${{ product.price|floatformat:2 }}
+                            <span class="text-muted small ms-1">
+                                <s>{{ product.get_original_price|floatformat:2 }}</s>
+                            </span>
+                        </p>
+                    {% else %}
+                        <p class="fw-semibold mb-1">${{ product.price }}</p>
+                    {% endif %}
+
+                    <p class="text-muted small mb-0">{{ product.name }}</p>
+                </div>
+
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+<!-- OUR EXTRA SERVICES SECTION -->
+<div class="container py-5">
+    <h4 class="fw-bold mb-4">Our extra services</h4>
+
+    <div class="row g-4">
+
+        {% for service in services %}
+        <div class="col-12 col-sm-6 col-lg-3">
+            <div class="card h-100 border-0 shadow-sm text-center position-relative">
+
+                <!-- IMAGE -->
+                <img src="{{ service.image.url }}" class="card-img-top" alt="{{ service.title }}" style="height:140px; object-fit:cover;">
+
+                <!-- TEXT -->
+                <div class="card-body py-3 px-2">
+                    <h6 class="fw-semibold mb-0">{{ service.title }}</h6>
+                </div>
+
+                <!-- FEATURE ICON -->
+                <div class="position-absolute bottom-2 end-2 bg-light rounded-circle d-flex align-items-center justify-content-center border" style="width:45px; height:45px;">
+                    <img src="{{ service.icon.url }}" alt="icon" style="width:22px; height:22px;">
+                </div>
+
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+</div>
+<!-- NEWSLETTER SECTION -->
+<div class="container-fluid bg-light py-5">
+    <div class="container text-center">
+        <h5 class="fw-bold mb-2">Subscribe to our newsletter</h5>
+        <p class="text-muted mb-4">Get daily news on upcoming offers from many suppliers all over the world</p>
+
+        <form class="d-flex justify-content-center flex-column flex-sm-row gap-2" method="POST">
+            {% csrf_token %}
+            <input type="email" class="form-control" placeholder="Enter your email" required style="max-width: 300px;">
+            <button type="submit" class="btn btn-primary">Subscribe</button>
+        </form>
+    </div>
+</div>
+
+
+<!-- Live Countdown Timer Script -->
+<script>
+    // Set your EXPIRY date
+    var targetDate = new Date("2025-12-30T23:59:59").getTime();
+
+    function updateTimer() {
+        let now = new Date().getTime();
+        let diff = targetDate - now;
+
+        if (diff < 0) diff = 0;
+
+        let days = Math.floor(diff / (1000 * 60 * 60 * 24));
+        let hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        let minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        let seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("days").textContent = days;
+        document.getElementById("hours").textContent = hours;
+        document.getElementById("minutes").textContent = minutes;
+        document.getElementById("seconds").textContent = seconds;
+    }
+
+    setInterval(updateTimer, 1000);
+    updateTimer();
+</script>
+
+
+{% endblock %}

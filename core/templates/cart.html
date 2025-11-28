@@ -1,0 +1,142 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Cart</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <style>
+    .thumb-img { width:60px;height:60px;object-fit:cover;border:1px solid #ddd;cursor:pointer; }
+    .thumb-img.active { border: 2px solid #007bff; }
+    .main-img { width:100%;border:1px solid #eee;border-radius:8px;padding:10px; }
+  </style>
+</head>
+<body class="bg-light">
+
+<div class="container py-5">
+  <h3 class="fw-bold mb-4">My cart ({{ cart_items.count }})</h3>
+
+  <div class="row">
+    <!-- LEFT COLUMN -->
+    <div class="col-lg-8">
+      {% for item in cart_items %}
+      <div class="card border-0 mb-3 p-3 shadow-sm">
+        <div class="d-flex">
+          <img src="{{ item.product.image.url }}" class="me-3" width="90">
+
+          <div class="flex-grow-1">
+            <h6 class="fw-bold">{{ item.product.name }}</h6>
+            <p class="text-muted small mb-2">{{ item.product.description|truncatewords:12 }}</p>
+
+            <!-- Remove from cart -->
+            <form method="POST" action="{% url 'shop:remove_cart' item.id %}" class="d-inline">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-outline-danger btn-sm">Remove</button>
+            </form>
+
+            <!-- Save for later -->
+            <form method="POST" action="{% url 'shop:save_for_later' item.id %}" class="d-inline">
+              {% csrf_token %}
+              <button type="submit" class="btn btn-outline-secondary btn-sm">Save for later</button>
+            </form>
+          </div>
+
+          <div class="text-end ms-3">
+            <p class="fw-bold">${{ item.product.price }}</p>
+
+            <!-- Update quantity -->
+            <form method="POST" action="{% url 'shop:update_quantity' item.id %}">
+              {% csrf_token %}
+              <select name="quantity" class="form-select form-select-sm" onchange="this.form.submit()">
+                {% for i in 1|to:10 %}
+                <option value="{{ i }}" {% if i == item.quantity %}selected{% endif %}>Qty: {{ i }}</option>
+                {% endfor %}
+              </select>
+            </form>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+      <a href="/" class="btn btn-primary mt-3">← Back to shop</a>
+    </div>
+
+    <!-- RIGHT COLUMN -->
+    <div class="col-lg-4">
+      <div class="card p-3 shadow-sm mb-3">
+        <h6 class="fw-bold">Have a coupon?</h6>
+        <div class="input-group mt-2">
+          <input type="text" class="form-control" placeholder="Add coupon">
+          <button class="btn btn-outline-primary">Apply</button>
+        </div>
+      </div>
+
+      <div class="card p-3 shadow-sm">
+        <div class="d-flex justify-content-between mb-2">
+          <span>Subtotal:</span> <strong>${{ subtotal }}</strong>
+        </div>
+        <div class="d-flex justify-content-between text-danger mb-2">
+          <span>Discount:</span> <strong>-${{ discount }}</strong>
+        </div>
+        <div class="d-flex justify-content-between text-success mb-3">
+          <span>Tax:</span> <strong>+ ${{ tax }}</strong>
+        </div>
+        <hr>
+        <div class="d-flex justify-content-between mb-3">
+          <h5 class="fw-bold">Total:</h5>
+          <h5 class="fw-bold text-dark">${{ total }}</h5>
+        </div>
+        <button class="btn btn-success w-100 py-2">Checkout</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SAVED ITEMS -->
+<div class="container my-5">
+  <h5 class="fw-bold mb-4">Saved for later</h5>
+  <div class="card border-0 p-4 shadow-sm">
+    <div class="row g-4">
+      {% for item in saved_items %}
+      <div class="col-md-3 col-6">
+        <div class="text-center">
+          <img src="{{ item.product.image.url }}" class="img-fluid rounded mb-3">
+          <h6 class="fw-bold">${{ item.product.price }}</h6>
+          <p class="text-muted small mb-2">{{ item.product.name }}</p>
+
+          <!-- Move to cart -->
+          <form method="POST" action="{% url 'shop:move_to_cart' item.id %}">
+            {% csrf_token %}
+            <button class="btn btn-outline-primary w-100">
+              <i class="bi bi-cart2 me-1"></i> Move to cart
+            </button>
+          </form>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+
+  <!-- Discount Banner -->
+  <div class="card border-0 mt-4">
+    <div class="p-4 rounded text-white" style="background: linear-gradient(90deg,#1a73e8,#0066ff);">
+      <div class="row align-items-center">
+        <div class="col-md-9">
+          <h4 class="fw-bold">Super discount on more than 100 USD</h4>
+          <p class="mb-0">Have you ever finally just write dummy info.</p>
+        </div>
+        <div class="col-md-3 text-end">
+          <button class="btn btn-warning px-4 py-2 fw-bold">Shop now</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+
+
+{% endblock %}

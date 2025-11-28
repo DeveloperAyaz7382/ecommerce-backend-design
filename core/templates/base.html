@@ -1,0 +1,191 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Ecommerce{% endblock %}</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Custom CSS -->
+ <link rel="stylesheet" href="{% static 'core/static/core/css/style.css' %}">
+  
+  {% block extra_head %}
+  
+  
+  {% endblock %}
+</head>
+<body>
+<!-- ================= TOP NAV ================= -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom py-2">
+  <div class="container">
+
+    <!-- Brand -->
+    <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+      <i class="bi bi-bag-fill text-primary me-1"></i> Brand
+    </a>
+
+    <!-- Mobile Toggle -->
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="mainNav">
+
+      <!-- Search Bar -->
+      <form class="d-flex flex-column flex-lg-row align-items-stretch mx-lg-4 flex-grow-1 my-2 gap-2">
+        <input type="text" class="form-control" placeholder="Search">
+        <select class="form-select">
+          <option>All category</option>
+          <option>Electronics</option>
+          <option>Clothes</option>
+        </select>
+        <button class="btn btn-primary">Search</button>
+      </form>
+
+      <!-- Icons -->
+      <ul class="navbar-nav ms-lg-3 d-flex flex-row align-items-center gap-3">
+        <li class="nav-item d-flex align-items-center">
+          <i class="bi bi-person"></i>
+          <span class="ms-1 small">Profile</span>
+        </li>
+        <li class="nav-item d-flex align-items-center">
+          <i class="bi bi-chat-left-dots"></i>
+          <span class="ms-1 small">Message</span>
+        </li>
+        <li class="nav-item d-flex align-items-center">
+          <i class="bi bi-heart"></i>
+          <span class="ms-1 small">Orders</span>
+        </li>
+        <li class="nav-item d-flex align-items-center">
+          <i class="bi bi-cart3"></i>
+          <span class="ms-1 small">My cart</span>
+        </li>
+      </ul>
+
+    </div>
+  </div>
+</nav>
+
+<!-- SECONDARY MENU -->
+<div class="bg-white border-bottom">
+  <div class="container d-flex flex-wrap justify-content-between py-2 gap-3 small">
+
+    <div class="d-flex flex-wrap gap-3">
+      <div><i class="bi bi-list me-1"></i> All category</div>
+      <div>Hot offers</div>
+      <div>Gift boxes</div>
+      <div>Projects</div>
+      <div>Menu item</div>
+      <div>Help ▼</div>
+    </div>
+
+    <div class="d-flex flex-wrap gap-3">
+      <div>English, USD ▼</div>
+      <div>Ship to 🇩🇪 ▼</div>
+    </div>
+
+  </div>
+</div>
+<!-- ================ END TOP NAV ================ -->
+
+
+{% block content %}
+
+<!-- Default content goes here -->
+
+{% endblock %}
+
+<!-- FOOTER -->
+<footer class="bg-white pt-5">
+    <div class="container">
+
+        <div class="row g-4">
+
+            <!-- Brand -->
+            <div class="col-lg-3 col-md-6">
+                <h5 class="fw-bold d-flex align-items-center mb-3">
+                    <img src="{% static 'core/Image/logo.png' %}" height="30" alt="Brand Logo" class="me-2">
+                    Brand
+                </h5>
+                <p class="text-muted">
+                    Best information about the company goes here, now lorem ipsum is used as placeholder.
+                </p>
+
+                <div class="d-flex gap-2 mt-3">
+                    <a href="#" class="text-muted fs-5"><i class="bi bi-facebook"></i></a>
+                    <a href="#" class="text-muted fs-5"><i class="bi bi-twitter"></i></a>
+                    <a href="#" class="text-muted fs-5"><i class="bi bi-linkedin"></i></a>
+                    <a href="#" class="text-muted fs-5"><i class="bi bi-instagram"></i></a>
+                    <a href="#" class="text-muted fs-5"><i class="bi bi-youtube"></i></a>
+                </div>
+            </div>
+
+            <!-- About -->
+            <div class="col-lg-2 col-md-6">
+                <h6 class="fw-bold mb-3">About</h6>
+                <ul class="list-unstyled text-muted">
+                    <li><a href="#" class="text-decoration-none text-muted">About Us</a></li>
+                    <li><a href="#" class="text-decoration-none text-muted">Find Store</a></li>
+                    <li><a href="#" class="text-decoration-none text-muted">Categories</a></li>
+                    <li><a href="#" class="text-decoration-none text-muted">Blogs</a></li>
+                </ul>
+            </div>
+
+            <!-- Partnership -->
+            <div class="col-lg-2 col-md-6">
+                <h6 class="fw-bold mb-3">Partnership</h6>
+                <ul class="list-unstyled text-muted">
+                    <li><a href="#" class="text-decoration-none text-muted">About Us</a></li>
+                    <li><a href="#" class="text-decoration-none text-muted">Find Store</a></li>
+                    <li><a href="#" class="text-decoration-none text-muted">Categories</a></li>
+                    <li><a href="#" class="text-decoration-none text-muted">Blogs</a></li>
+                </ul>
+            </div>
+
+            <!-- Information -->
+            <div class="col-lg-2 col-md-6">
+                <h6 class="fw-bold mb-3">Information</h6>
+                <ul class="list-unstyled text-muted">
+                    <li><a href="#" class="text-decoration-none text-muted">Help Center</a></li>
+                    <li><a href="#" class="text-decoration-none text-muted">Money Refund</a></li>
+                    <li><a href="#" class="text-decoration-none text-muted">Shipping</a></li>
+                    <li><a href="#" class="text-decoration-none text-muted">Contact Us</a></li>
+                </ul>
+            </div>
+
+            <!-- For Users -->
+            <div class="col-lg-2 col-md-6">
+                <h6 class="fw-bold mb-3">For Users</h6>
+                <ul class="list-unstyled text-muted">
+                    <li><a href="#" class="text-decoration-none text-muted">Login</a></li>
+                    <li><a href="#" class="text-decoration-none text-muted">Register</a></li>
+                    <li><a href="#" class="text-decoration-none text-muted">Settings</a></li>
+                    <li><a href="#" class="text-decoration-none text-muted">My Orders</a></li>
+                </ul>
+            </div>
+
+            <!-- Apps -->
+            <div class="col-lg-1 col-md-6">
+                <h6 class="fw-bold mb-3">Get App</h6>
+                <a href="#"><img src="{% static 'core/Image/playstore.png' %}" class="img-fluid mb-2" style="max-width:140px;" alt="Play Store"></a>
+                <a href="#"><img src="{% static 'core/Image/App store.png' %}" class="img-fluid" style="max-width:140px;" alt="App Store"></a>
+            </div>
+
+        </div>
+
+    </div>
+</footer>
+
+<!-- FOOTER BOTTOM -->
+<div class="text-center py-3" style="background:#f7f9fc;">
+    © 2025 Ecommerce
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
